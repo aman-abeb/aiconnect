@@ -12,8 +12,9 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 require_once __DIR__ . '/includes/class-aiconnect-settings.php';
 
 if ( is_multisite() ) {
-	// A plugin is deleted for the whole network, so each site of it loses the settings.
-	foreach ( get_sites( array( 'fields' => 'ids' ) ) as $aiconnect_site_id ) {
+	// A plugin is deleted for the whole network, so each site of it loses the settings. 'number' => 0 lists every
+	// site, since get_sites() otherwise stops at 100.
+	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $aiconnect_site_id ) {
 		switch_to_blog( $aiconnect_site_id );
 		delete_option( AIConnect_Settings::OPTION );
 		delete_option( AIConnect_Settings::DEV_OPTION );
